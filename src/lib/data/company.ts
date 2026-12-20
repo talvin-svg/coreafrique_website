@@ -47,12 +47,6 @@ export const statistics: Statistic[] = [
 // Blockchain-focused differentiators (for Blockchain Education page)
 export const blockchainDifferentiators = [
   {
-    id: "bc-1",
-    title: "NaVALI",
-    description: "Knowledge Partner of Bank of Ghana (BoG) and Securities and Exchange Commission (SEC)",
-    highlighted: true,
-  },
-  {
     id: "bc-2",
     title: "8 Years Blockchain Experience",
     description: "Deep expertise in Blockchain technology, digital assets, and decentralized systems",
@@ -85,12 +79,6 @@ export const investmentDifferentiators = [
 
 // Blockchain credentials for display on blockchain page
 export const blockchainCredentials = {
-  navali: {
-    title: "NaVALI",
-    subtitle: "Knowledge Partner",
-    description: "Knowledge Partner of Bank of Ghana (BoG) and Securities and Exchange Commission (SEC)",
-    highlighted: true,
-  },
   blockchainExperience: {
     title: "8+ Years",
     subtitle: "Blockchain Experience",

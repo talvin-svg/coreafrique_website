@@ -1,154 +1,116 @@
 "use client";
 
-import { cn } from "@/lib/utils/cn";
-import { AnimatePresence, motion } from "framer-motion";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { button } from "@/lib/utils/button";
+import { cn } from "@/lib/utils/cn";
+import { Logo } from "./Logo";
 
-const navLinks = [
-  { href: "/", label: "Home" },
+const links = [
   { href: "/about", label: "About" },
   { href: "/services/investment-advisory", label: "Investment Advisory" },
   { href: "/services/blockchain-education", label: "Blockchain Education" },
 ];
 
 export function Navbar() {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
   const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => setOpen(false), [pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
   return (
-    <nav
+    <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-        isScrolled
-          ? "bg-white/90 backdrop-blur-lg border-b border-neutral-200"
-          : "bg-transparent"
+        "fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-300",
+        scrolled || open ? "border-line bg-ivory/95" : "border-transparent bg-transparent",
       )}
     >
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="flex items-center justify-between h-24">
-          {/* Logo */}
-          <Link href="/" className="flex items-center group">
-            <Image
-              src="/images/logos/core_afrique_logo.png"
-              alt="CoreAfrique"
-              width={800}
-              height={200}
-              className="h-[200px] w-auto object-contain"
-              priority
-            />
-          </Link>
+      <div className="container-page flex h-20 items-center justify-between gap-6">
+        <Link href="/" aria-label="Core Afrique home" className="shrink-0">
+          <Logo priority className="h-14 md:h-[60px]" />
+        </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-1">
-            {navLinks.map((link) => (
+        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+          {links.map((link) => {
+            const active = pathname === link.href;
+            return (
               <Link
                 key={link.href}
                 href={link.href}
+                aria-current={active ? "page" : undefined}
                 className={cn(
-                  "px-4 py-2 text-sm font-medium transition-colors rounded-lg",
-                  pathname === link.href
-                    ? "text-primary bg-neutral-100"
-                    : "text-text-secondary hover:text-primary hover:bg-neutral-50"
+                  "relative px-4 py-2 text-[15px] transition-colors",
+                  active ? "text-ink" : "text-muted hover:text-ink",
                 )}
               >
                 {link.label}
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "absolute inset-x-4 -bottom-0.5 h-px origin-left bg-gold transition-transform duration-300",
+                    active ? "scale-x-100" : "scale-x-0",
+                  )}
+                />
               </Link>
-            ))}
-          </div>
+            );
+          })}
+        </nav>
 
-          {/* CTA Button */}
-          <div className="hidden md:block">
-            <Link
-              href="/contact"
-              className="px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary-dark transition-colors"
-            >
-              Get in touch
-            </Link>
-          </div>
-
-          {/* Mobile Menu Button */}
+        <div className="flex items-center gap-2">
+          <Link href="/contact" className={button("primary", "md", "hidden sm:inline-flex")}>
+            Get in touch
+          </Link>
           <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden p-2 -mr-2 rounded-lg hover:bg-neutral-100 transition-colors"
-            aria-label="Toggle menu"
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+            className="grid size-11 place-items-center rounded-full border border-line-strong text-ink transition-colors hover:bg-paper lg:hidden"
           >
-            <svg
-              className="w-5 h-5 text-primary"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              {isMobileMenuOpen ? (
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M6 18L18 6M6 6l12 12"
-                />
-              ) : (
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M4 6h16M4 12h16M4 18h16"
-                />
-              )}
-            </svg>
+            <span className="relative block h-3 w-4" aria-hidden="true">
+              <span className={cn("absolute left-0 h-px w-4 bg-current transition-transform duration-300", open ? "top-1.5 rotate-45" : "top-0")} />
+              <span className={cn("absolute left-0 top-1.5 h-px w-4 bg-current transition-opacity", open && "opacity-0")} />
+              <span className={cn("absolute left-0 h-px w-4 bg-current transition-transform duration-300", open ? "top-1.5 -rotate-45" : "top-3")} />
+            </span>
           </button>
         </div>
       </div>
 
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.2 }}
-            className="md:hidden bg-white border-t border-neutral-200"
-          >
-            <div className="px-6 py-4 space-y-1">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className={cn(
-                    "block px-4 py-3 rounded-lg text-sm font-medium transition-colors",
-                    pathname === link.href
-                      ? "bg-neutral-100 text-primary"
-                      : "text-text-secondary hover:text-primary hover:bg-neutral-50"
-                  )}
-                >
-                  {link.label}
-                </Link>
-              ))}
-              <div className="pt-2">
-                <Link
-                  href="/contact"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="block px-4 py-3 bg-primary text-white rounded-lg font-medium text-center text-sm"
-                >
-                  Get in touch
-                </Link>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </nav>
+      <div id="mobile-menu" data-open={open} className="menu-panel absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto border-y border-line bg-ivory shadow-[0_24px_40px_-24px_rgb(11_34_38/0.25)] lg:hidden">
+        <nav aria-label="Mobile" className="container-page flex flex-col py-4">
+          {[{ href: "/", label: "Home" }, ...links].map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              aria-current={pathname === link.href ? "page" : undefined}
+              className="flex items-center justify-between border-b border-line py-4 font-display text-2xl font-light"
+            >
+              {link.label}
+              {pathname === link.href && <span aria-hidden="true" className="size-1.5 rounded-full bg-gold" />}
+            </Link>
+          ))}
+          <Link href="/contact" className={button("primary", "lg", "mt-6 w-full")}>
+            Get in touch
+          </Link>
+        </nav>
+      </div>
+    </header>
   );
 }

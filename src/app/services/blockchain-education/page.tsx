@@ -1,255 +1,97 @@
-"use client";
-
-import { motion } from "framer-motion";
+import type { Metadata } from "next";
 import Link from "next/link";
+import { CTA } from "@/components/home/CTA";
+import { Arrow } from "@/components/ui/Arrow";
+import { FactCard, Split } from "@/components/ui/FactRow";
+import { NumberedList } from "@/components/ui/NumberedList";
+import { PageHero } from "@/components/ui/PageHero";
+import { Reveal } from "@/components/ui/Reveal";
+import { SectionHead } from "@/components/ui/SectionHead";
+import { serviceCategories } from "@/lib/data/services";
+import { button } from "@/lib/utils/button";
+
+export const metadata: Metadata = {
+  title: "Blockchain Education",
+  description: "Blockchain and digital-asset education for professionals, institutions and the public in Ghana.",
+};
 
 const programs = [
-  {
-    title: "Blockchain Fundamentals",
-    description: "Comprehensive introduction to blockchain technology, cryptocurrencies, and decentralized systems.",
-  },
-  {
-    title: "Corporate Training",
-    description: "Tailored programs for businesses looking to understand and leverage blockchain technology.",
-  },
-  {
-    title: "VASP Compliance",
-    description: "Education on Ghana's Virtual Asset Service Provider regulations and compliance requirements.",
-  },
-  {
-    title: "Web3 & DeFi",
-    description: "Advanced training on decentralized finance, smart contracts, and Web3 applications.",
-  },
+  { title: "Blockchain Fundamentals", description: "A thorough introduction to blockchain technology, digital assets and decentralised systems." },
+  { title: "Corporate Training", description: "Tailored programmes for organisations looking to understand and apply blockchain technology." },
+  { title: "VASP Compliance", description: "Education on Ghana's Virtual Asset Service Provider regulations and compliance requirements." },
+  { title: "Web3 & DeFi", description: "Advanced training on decentralised finance, smart contracts and Web3 applications." },
 ];
 
 const audiences = [
-  { title: "General Public", desc: "Foundational blockchain knowledge" },
-  { title: "Professionals", desc: "Strategic digital asset awareness" },
-  { title: "Financial Institutions", desc: "Blockchain for business applications" },
-  { title: "Government Agencies", desc: "Policy and regulatory alignment" },
-  { title: "VASP License Holders", desc: "Compliance-focused education" },
+  { title: "General public", desc: "Foundational blockchain knowledge." },
+  { title: "Professionals", desc: "Strategic digital-asset awareness." },
+  { title: "Financial institutions", desc: "Blockchain for business applications." },
+  { title: "Government agencies", desc: "Policy and regulatory alignment." },
+  { title: "VASP licence holders", desc: "Compliance-focused education." },
+  { title: "Universities", desc: "Curriculum and research collaboration." },
 ];
 
 export default function BlockchainEducationPage() {
   return (
-    <main className="bg-white">
-      {/* Floating background elements */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-secondary/5 rounded-full blur-3xl animate-float" />
-        <div className="absolute bottom-1/3 left-1/4 w-64 h-64 bg-primary/5 rounded-full blur-3xl animate-float-delayed" />
-      </div>
+    <>
+      <PageHero
+        eyebrow="Blockchain Education"
+        title={<>Building Africa&apos;s <em className="font-normal text-teal italic">digital asset</em> future</>}
+        intro="Practical blockchain and digital-asset education for Ghana's professionals, institutions and public, aligned with the country's VASP framework."
+        aside={
+          <FactCard
+            title="Credentials"
+            facts={[
+              { value: "VASP", label: "Aligned with Ghana's framework" },
+              { value: "8+ years", label: "Blockchain experience" },
+              { value: "CFA", label: "Chartered credentials" },
+            ]}
+          />
+        }
+      >
+        <Link href="/contact" className={button("primary")}>
+          Request training <Arrow />
+        </Link>
+        <Link href="#programs" className={button("ghost")}>
+          View programmes
+        </Link>
+      </PageHero>
 
-      {/* Hero */}
-      <section className="relative pt-32 pb-20 px-6">
-        <div className="max-w-4xl mx-auto">
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="text-sm font-medium text-secondary mb-4"
-          >
-            Blockchain Education
-          </motion.p>
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="text-4xl md:text-5xl lg:text-6xl font-bold text-primary tracking-tight leading-tight mb-6"
-          >
-            Building Africa&apos;s
-            <br />
-            <span className="text-secondary">digital asset future</span>
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="text-lg text-text-secondary max-w-2xl leading-relaxed mb-10"
-          >
-            Comprehensive education programs supporting Ghana&apos;s National Virtual Assets
-            Literacy Initiative. Training for individuals and institutions.
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
-            className="flex flex-wrap gap-4"
-          >
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-white rounded-xl font-medium hover:bg-primary-dark transition-colors"
-            >
-              Request training
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
-            </Link>
-            <Link
-              href="#programs"
-              className="px-6 py-3 text-primary border border-neutral-200 rounded-xl font-medium hover:bg-surface transition-colors"
-            >
-              View programs
-            </Link>
-          </motion.div>
+      <section id="programs" className="section-y scroll-mt-20">
+        <div className="container-page">
+          <SectionHead
+            index="01"
+            eyebrow="Programmes"
+            title="Informed, responsible, compliant adoption"
+            intro="Promoting the informed and compliant adoption of blockchain technology across Ghana and beyond."
+            align="split"
+          />
+          <NumberedList items={programs} />
         </div>
       </section>
 
-      {/* Credentials - ISO removed */}
-      <section className="relative py-16 border-y border-neutral-200">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="flex flex-wrap justify-center md:justify-between gap-8 md:gap-4">
-            {[
-              { label: "NaVALI", description: "Knowledge Partner of BoG & SEC" },
-              { label: "8+ Years", description: "Blockchain Experience" },
-              { label: "CFA", description: "Chartered Credentials" },
-            ].map((cred, i) => (
-              <motion.div
-                key={cred.label}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="text-center"
-              >
-                <div className="text-2xl font-bold text-primary mb-1">{cred.label}</div>
-                <div className="text-sm text-text-secondary">{cred.description}</div>
-              </motion.div>
-            ))}
-          </div>
+      <Split
+        eyebrow="Audience"
+        title="Who we serve"
+        body="Programmes tailored for every audience, from first-time learners to institutional stakeholders, all aligned with Ghana's regulatory framework."
+        items={audiences}
+      />
+
+      <section className="py-14">
+        <div className="container-page">
+          <Reveal className="flex flex-col gap-3 rounded-3xl border border-line p-6 md:flex-row md:gap-8 md:p-8">
+            <p className="eyebrow shrink-0 text-burgundy md:w-40 md:pt-1">Regulatory disclosure</p>
+            <p className="text-sm leading-relaxed text-muted">{serviceCategories.blockchainEducation.disclaimer}</p>
+          </Reveal>
         </div>
       </section>
 
-      {/* Programs */}
-      <section id="programs" className="relative py-24">
-        <div className="max-w-6xl mx-auto px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mb-16"
-          >
-            <p className="text-sm font-medium text-secondary mb-2">Programs</p>
-            <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">
-              Our programs
-            </h2>
-            <p className="text-text-secondary max-w-xl">
-              Promoting informed, responsible, and compliant adoption of blockchain technology.
-            </p>
-          </motion.div>
-
-          <div className="space-y-6">
-            {programs.map((program, index) => (
-              <motion.div
-                key={program.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="flex items-start gap-6 py-8 border-b border-neutral-200"
-              >
-                <span className="text-4xl font-bold text-secondary/30">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <h3 className="text-xl font-semibold text-primary mb-2">
-                    {program.title}
-                  </h3>
-                  <p className="text-text-secondary">{program.description}</p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Who we serve */}
-      <section className="relative py-24 bg-surface">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="grid md:grid-cols-2 gap-16">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
-              <p className="text-sm font-medium text-secondary mb-2">Audience</p>
-              <h2 className="text-3xl md:text-4xl font-bold text-primary mb-6">
-                Who we serve
-              </h2>
-              <p className="text-text-secondary leading-relaxed">
-                Our programs are tailored for different audiences, from beginners
-                to institutional stakeholders, all aligned with Ghana&apos;s
-                regulatory framework.
-              </p>
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-              className="space-y-6"
-            >
-              {audiences.map((item) => (
-                <div key={item.title} className="flex items-start gap-4">
-                  <span className="w-2 h-2 bg-secondary rounded-full mt-2 shrink-0" />
-                  <div>
-                    <h3 className="font-semibold text-primary mb-1">{item.title}</h3>
-                    <p className="text-text-secondary text-sm">{item.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Disclaimer */}
-      <section className="relative py-12">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="p-6 border border-neutral-200 rounded-xl bg-surface">
-            <p className="text-sm text-text-secondary">
-              <strong className="text-primary">Regulatory Disclosure:</strong> Our blockchain
-              education programs are educational in nature and do not constitute financial advice.
-              We are committed to regulatory compliance and work in partnership with relevant authorities.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="relative py-24 bg-primary">
-        <div className="max-w-6xl mx-auto px-6 text-center">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-3xl md:text-4xl font-bold text-white mb-6"
-          >
-            Ready to upskill your team?
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-white/70 text-lg mb-10 max-w-lg mx-auto"
-          >
-            Get in touch to discuss a training program tailored to your
-            organization&apos;s needs.
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-          >
-            <Link
-              href="/contact"
-              className="inline-block px-8 py-4 bg-secondary text-white rounded-xl font-medium hover:bg-secondary-dark transition-colors"
-            >
-              Request a consultation
-            </Link>
-          </motion.div>
-        </div>
-      </section>
-    </main>
+      <CTA
+        title="Ready to upskill your team?"
+        body="Get in touch to discuss a training programme tailored to your organisation's needs."
+        primary={{ href: "/contact", label: "Request a consultation" }}
+        secondary={{ href: "/services/investment-advisory", label: "Investment advisory" }}
+      />
+    </>
   );
 }

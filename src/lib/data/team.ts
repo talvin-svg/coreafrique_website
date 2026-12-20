@@ -5,12 +5,11 @@ export const teamData: TeamMember[] = [
     id: "team-1",
     name: "Frank Tawiah, MBA, CFA",
     role: "Chief Executive Officer",
-    image: "/images/team/frank-pfp.jpeg",
+    image: "/images/team/frank-tawiah.jpg",
     bio: "Frank Tawiah is the Chief Executive Officer of Core Afrique Investment Ltd, an advisory and innovation firm focused on fintech, investment readiness, and digital financial infrastructure. He holds an MBA from Schulich School of Business, York University (Canada) and is a CFA Charter holder with deep background in financial markets, regulatory consulting, and academic instruction. Frank has served in teaching roles at GIMPA and the Ghana Stock Exchange, and led Ghana's first pilot of a web-based automated secondary market for Treasury Bills and Bonds (2008–2009). He is functionally bilingual in French and a strong advocate for Blockchain and Web3 for transparency, inclusion, and economic empowerment.",
     qualifications: [
       "CFA Charterholder",
       "MBA - Schulich School of Business, York University (Canada)",
-      "NaVALI Curriculum Partner (Bank of Ghana & SEC), January 2026",
       "8+ Years Blockchain Experience",
       "Canadian Securities Course & Ontario Life Insurance Exam (1992)",
       "Functionally Bilingual (English/French)",
@@ -23,7 +22,6 @@ export const teamData: TeamMember[] = [
       "Co-founder, SikaBit Ltd. (2017)",
     ],
     engagements: [
-      "Curriculum Partner, NaVALI (Bank of Ghana & SEC), January 2026",
       "Consensus 2025, Toronto",
       "BVCI partnership on CADT Stablecoin (Canada–Africa remittance)",
       "DeFi Toronto Meetup (since 2022)",

@@ -93,7 +93,7 @@ export const serviceCategories = {
   },
   blockchainEducation: {
     title: "Blockchain Education & Advocacy",
-    overview: "Under Ghana's Virtual Asset Service Provider (VASP) framework, CAI operates within the Advocacy category, focusing on education, literacy, and public awareness. Our programs support Ghana's National Virtual Assets Literacy Initiative (NaVALI).",
+    overview: "Under Ghana's Virtual Asset Service Provider (VASP) framework, CAI operates within the Advocacy category, focusing on education, literacy, and public awareness.",
     disclaimer: "Core Afrique Investment Ltd provides education, advocacy, and advisory services only. CAI does not offer custodial, trading, brokerage, or investment solicitation services related to virtual assets.",
   },
 };
