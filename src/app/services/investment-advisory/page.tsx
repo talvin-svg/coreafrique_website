@@ -37,7 +37,7 @@ export default function InvestmentAdvisoryPage() {
     <>
       <PageHero
         eyebrow="Investment Advisory"
-        title={<>Strategic advisory for Africa&apos;s <em className="font-normal text-teal italic">digital economy</em></>}
+        title={<>Strategic advisory for Africa’s <em className="font-normal text-teal italic">digital economy</em></>}
         intro="Bespoke advisory for startups, SMEs, and investors entering Africa's digital economy. From capital structuring to market entry strategy."
         aside={
           <FactCard

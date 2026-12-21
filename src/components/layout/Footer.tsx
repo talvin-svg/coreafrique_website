@@ -26,16 +26,16 @@ const socials = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-line bg-paper">
+    <footer className="rule-double-top bg-ivory">
       <div className="container-page grid gap-12 py-16 md:grid-cols-12 md:gap-8 lg:py-20">
         <div className="md:col-span-5">
-          <Logo className="h-24" />
-          <p className="mt-6 max-w-sm leading-relaxed text-muted">{companyInfo.tagline}.</p>
+          <Logo className="h-20" />
+          <p className="mt-6 max-w-sm font-display text-xl leading-snug text-ink italic">{companyInfo.tagline}.</p>
         </div>
 
         {columns.map((col) => (
           <div key={col.title} className="md:col-span-2">
-            <h2 className="eyebrow mb-5 text-subtle">{col.title}</h2>
+            <h2 className="eyebrow mb-5 border-b border-ink pb-2 text-ink">{col.title}</h2>
             <ul className="space-y-3">
               {col.links.map((link) => (
                 <li key={link.href}>
@@ -49,7 +49,7 @@ export function Footer() {
         ))}
 
         <div className="md:col-span-3">
-          <h2 className="eyebrow mb-5 text-subtle">Contact</h2>
+          <h2 className="eyebrow mb-5 border-b border-ink pb-2 text-ink">Contact</h2>
           <ul className="space-y-3 text-ink/80">
             <li>
               <a href={`mailto:${companyInfo.email}`} className="transition-colors hover:text-gold-deep">
@@ -81,7 +81,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="bg-teal-deep text-ivory/60">
+      <div className="bg-ink text-ivory/60">
         <div className="container-page flex flex-col gap-2 py-5 text-sm sm:flex-row sm:items-center sm:justify-between">
           <p>&copy; {new Date().getFullYear()} {companyInfo.name}. All rights reserved.</p>
           <p>Education, advocacy and advisory only. Not financial advice.</p>

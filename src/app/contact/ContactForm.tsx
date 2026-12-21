@@ -6,7 +6,7 @@ import { type ContactFormData, getEmptyFormData, submitContactForm } from "@/lib
 import { button } from "@/lib/utils/button";
 
 const field =
-  "w-full rounded-xl border border-line-strong bg-paper px-4 py-3.5 text-[15px] text-ink placeholder:text-subtle transition-[border-color,box-shadow] outline-none focus:border-teal focus:ring-4 focus:ring-teal/10";
+  "w-full border border-line-strong bg-paper px-4 py-3.5 text-[15px] text-ink placeholder:text-subtle transition-[border-color,box-shadow] outline-none focus:border-teal focus:ring-4 focus:ring-teal/10";
 const label = "mb-2 block text-sm font-medium";
 
 export function ContactForm() {
@@ -33,10 +33,10 @@ export function ContactForm() {
 
   if (status === "sent") {
     return (
-      <div role="status" className="rounded-3xl border border-teal/25 bg-teal/5 p-8">
+      <div role="status" className=" border border-teal/25 bg-teal/5 p-8">
         <p className="eyebrow text-teal">Message received</p>
-        <h3 className="mt-3 font-display text-3xl font-light tracking-tight">Thank you for reaching out.</h3>
-        <p className="mt-3 leading-relaxed text-muted">We&apos;ll get back to you within 1–2 business days.</p>
+        <h3 className="mt-3 font-display text-3xl font-normal tracking-tight">Thank you for reaching out.</h3>
+        <p className="mt-3 leading-relaxed text-muted">We’ll get back to you within 1–2 business days.</p>
       </div>
     );
   }
@@ -44,7 +44,7 @@ export function ContactForm() {
   return (
     <form onSubmit={onSubmit} className="space-y-5">
       {error && (
-        <p role="alert" className="rounded-xl border border-burgundy/30 bg-burgundy/5 px-4 py-3 text-sm text-burgundy">
+        <p role="alert" className=" border border-burgundy/30 bg-burgundy/5 px-4 py-3 text-sm text-burgundy">
           {error}
         </p>
       )}

@@ -27,14 +27,14 @@ export default function AboutPage() {
     <>
       <PageHero
         eyebrow="About us"
-        title={<>Building Africa&apos;s <em className="font-normal text-teal italic">digital future</em></>}
+        title={<>Building Africa’s <em className="font-normal text-teal italic">digital future</em></>}
         intro="Core Afrique Investment Ltd is a Ghanaian boutique investment and advisory firm focused on unlocking value across emerging technologies, digital assets, and frontier markets."
       />
 
       {/* Mission & vision */}
       <section className="section-y">
         <div className="container-page">
-        <div className="grid gap-px overflow-hidden rounded-[28px] border border-line bg-line md:grid-cols-2">
+        <div className="grid gap-px overflow-hidden border border-line bg-line md:grid-cols-2">
           {[
             { label: "Mission", text: "Building future-ready enterprises through strategic advisory, investment structuring, and capacity building." },
             { label: "Vision", text: "To be the trusted bridge between innovation and regulation in Africa's digital economy." },
@@ -44,7 +44,7 @@ export default function AboutPage() {
                 <span aria-hidden="true" className="size-1.5 rounded-full bg-burgundy" />
                 {item.label}
               </p>
-              <p className="font-display text-3xl leading-[1.2] font-light tracking-tight text-balance md:text-[2.25rem]">{item.text}</p>
+              <p className="font-display text-3xl leading-[1.2] font-normal tracking-tight text-balance md:text-[2.25rem]">{item.text}</p>
             </Reveal>
           ))}
         </div>
@@ -64,7 +64,7 @@ export default function AboutPage() {
                   <span className="size-[5px] rounded-full bg-gold" />
                 </span>
                 <span aria-hidden="true" className="absolute top-4 bottom-[-2.5rem] left-[7px] w-px bg-line-strong group-last:hidden md:hidden" />
-                <p className="font-display text-6xl leading-none font-extralight tracking-[-0.04em] text-teal tabular-nums md:text-7xl">{event.year}</p>
+                <p className="font-display text-6xl leading-none font-normal tracking-[-0.04em] text-teal tabular-nums md:text-7xl">{event.year}</p>
                 <h3 className="mt-5 text-lg font-semibold">{event.title}</h3>
                 <p className="mt-2 max-w-sm leading-relaxed text-muted">{event.description}</p>
               </Reveal>
@@ -79,7 +79,7 @@ export default function AboutPage() {
         <section className="section-y">
           <div className="container-page grid gap-12 lg:grid-cols-12 lg:gap-14">
             <Reveal className="lg:col-span-5">
-              <div className="relative overflow-hidden rounded-[28px] border border-line bg-ivory-2">
+              <div className="relative overflow-hidden border border-line bg-ivory-2">
                 <Image
                   src={founder.image ?? ""}
                   alt={founder.name}
@@ -136,9 +136,9 @@ export default function AboutPage() {
           <SectionHead index="03" eyebrow="Team" title="Our people" intro="One team across Core Afrique and our sister firm, Afrique Advisors Canada." align="split" />
           <div className="grid gap-4 md:grid-cols-2">
             {team.map((member, i) => (
-              <Reveal key={member.id} delay={i * 70} className="flex gap-5 rounded-3xl border border-line bg-paper p-6 transition-colors hover:border-line-strong md:p-7">
+              <Reveal key={member.id} delay={i * 70} className="flex gap-5 border border-line bg-paper p-6 transition-colors hover:border-line-strong md:p-7">
                 {member.image && (
-                  <Image src={member.image} alt={member.name} width={200} height={200} className="size-16 shrink-0 rounded-2xl object-cover md:size-20" />
+                  <Image src={member.image} alt={member.name} width={200} height={200} className="size-16 shrink-0 object-cover md:size-20" />
                 )}
                 <div className="min-w-0">
                   <h3 className="font-display text-xl font-normal tracking-tight md:text-2xl">{member.name}</h3>
@@ -160,7 +160,7 @@ export default function AboutPage() {
             {values.map((v, i) => (
               <Reveal key={v.title} delay={i * 80} className="border-t border-ivory/15 py-8 md:pr-10">
                 <p className="font-display text-sm text-gold-light tabular-nums">0{i + 1}</p>
-                <h3 className="mt-4 font-display text-3xl font-light tracking-tight">{v.title}</h3>
+                <h3 className="mt-4 font-display text-3xl font-normal tracking-tight">{v.title}</h3>
                 <p className="mt-3 leading-relaxed text-ivory/70">{v.description}</p>
               </Reveal>
             ))}

@@ -4,11 +4,13 @@ import { Hero } from "@/components/home/Hero";
 import { Principles } from "@/components/home/Principles";
 import { Programmes } from "@/components/home/Programmes";
 import { Proof } from "@/components/home/Proof";
+import { Rails } from "@/components/home/Rails";
 
 export default function Home() {
   return (
     <>
       <Hero />
+      <Rails />
       <Principles />
       <Programmes />
       <Proof />

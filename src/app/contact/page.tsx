@@ -21,21 +21,21 @@ export default function ContactPage() {
     <>
       <PageHero
         eyebrow="Contact us"
-        title={<>Let&apos;s start a <em className="font-normal text-teal italic">conversation</em></>}
+        title={<>Let’s start a <em className="font-normal text-teal italic">conversation</em></>}
         intro="Whether you're looking for investment advisory, blockchain education or strategic guidance, we're here to help."
       />
 
       <section className="section-y">
         <div className="container-page grid gap-14 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-7">
-            <h2 className="mb-8 font-display text-3xl font-light tracking-tight md:text-4xl">Send us a message</h2>
+            <h2 className="mb-8 font-display text-3xl font-normal tracking-tight md:text-4xl">Send us a message</h2>
             <ContactForm />
           </Reveal>
 
           <Reveal delay={100} className="lg:col-span-5">
-            <div className="rounded-[28px] bg-teal-deep p-8 text-ivory md:p-10 lg:sticky lg:top-28">
-              <h2 className="font-display text-3xl font-light tracking-tight">Get in touch</h2>
-              <p className="mt-3 leading-relaxed text-ivory/70">Reach us directly, or use the form and we&apos;ll reply within two business days.</p>
+            <div className=" bg-teal-deep p-8 text-ivory md:p-10 lg:sticky lg:top-28">
+              <h2 className="font-display text-3xl font-normal tracking-tight">Get in touch</h2>
+              <p className="mt-3 leading-relaxed text-ivory/70">Reach us directly, or use the form and we’ll reply within two business days.</p>
               <dl className="mt-8 divide-y divide-ivory/15 border-y border-ivory/15">
                 {details.map((d) => (
                   <div key={d.label} className="grid gap-1 py-5 sm:grid-cols-[6rem_1fr]">

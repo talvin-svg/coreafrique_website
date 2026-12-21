@@ -36,7 +36,7 @@ export default function BlockchainEducationPage() {
     <>
       <PageHero
         eyebrow="Blockchain Education"
-        title={<>Building Africa&apos;s <em className="font-normal text-teal italic">digital asset</em> future</>}
+        title={<>Building Africa’s <em className="font-normal text-teal italic">digital asset</em> future</>}
         intro="Practical blockchain and digital-asset education for Ghana's professionals, institutions and public, aligned with the country's VASP framework."
         aside={
           <FactCard
@@ -79,7 +79,7 @@ export default function BlockchainEducationPage() {
 
       <section className="py-14">
         <div className="container-page">
-          <Reveal className="flex flex-col gap-3 rounded-3xl border border-line p-6 md:flex-row md:gap-8 md:p-8">
+          <Reveal className="flex flex-col gap-3 border border-line p-6 md:flex-row md:gap-8 md:p-8">
             <p className="eyebrow shrink-0 text-burgundy md:w-40 md:pt-1">Regulatory disclosure</p>
             <p className="text-sm leading-relaxed text-muted">{serviceCategories.blockchainEducation.disclaimer}</p>
           </Reveal>

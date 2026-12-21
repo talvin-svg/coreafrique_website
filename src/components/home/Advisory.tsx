@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { Arrow } from "@/components/ui/Arrow";
 import { Reveal } from "@/components/ui/Reveal";
-import { button } from "@/lib/utils/button";
+import { RailHead, SectionRail } from "@/components/ui/SectionRail";
 
 const moments = [
   { when: "Raising", title: "Investment readiness & capital structuring", body: "Business model, pitch, model and the right mix of equity, debt or hybrid before you meet investors." },
@@ -12,33 +11,34 @@ const moments = [
 
 export function Advisory() {
   return (
-    <section className="section-y">
-      <div className="container-page grid gap-12 lg:grid-cols-12 lg:gap-10">
-        <Reveal className="lg:col-span-4">
-          <div className="lg:sticky lg:top-28">
-            <p className="eyebrow mb-5 text-gold-deep">Door 02 · Advise my business</p>
-            <h2 className="font-display text-4xl leading-[1.05] font-light tracking-[-0.02em] text-balance md:text-5xl">
-              For the moments that move a business
-            </h2>
-            <p className="mt-5 text-lg leading-relaxed text-muted">
-              Hands-on, research-driven advice for startups, SMEs, investors and institutions in Africa&apos;s digital economy.
-            </p>
-            <Link href="/services/investment-advisory" className={button("primary", "lg", "mt-8")}>
-              Investment advisory <Arrow />
+    <SectionRail index="04">
+      <Reveal>
+        <RailHead
+          eyebrow="Advise my business"
+          title="For the moments that move a business"
+          intro="Hands-on, research-driven advice for startups, SMEs, investors and institutions in Africa’s digital economy."
+          action={
+            <Link href="/services/investment-advisory" className="group inline-flex items-center gap-2 font-medium underline decoration-gold underline-offset-[6px] hover:decoration-2">
+              Investment advisory <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
             </Link>
-          </div>
-        </Reveal>
+          }
+        />
+      </Reveal>
 
-        <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-8">
-          {moments.map((m, i) => (
-            <Reveal as="li" key={m.when} delay={i * 70} className="flex flex-col rounded-3xl border border-line bg-paper p-7 transition-colors hover:border-line-strong md:p-8">
-              <p className="font-display text-4xl font-light tracking-tight text-gold-deep italic md:text-5xl">{m.when}</p>
-              <h3 className="mt-8 text-lg font-semibold leading-snug">{m.title}</h3>
-              <p className="mt-2 leading-relaxed text-muted">{m.body}</p>
-            </Reveal>
-          ))}
-        </ul>
-      </div>
-    </section>
+      <ul className="grid sm:grid-cols-2">
+        {moments.map((m, i) => (
+          <Reveal
+            as="li"
+            key={m.when}
+            delay={i * 70}
+            className={`border-b border-line py-8 sm:px-8 ${i % 2 === 0 ? "sm:border-r sm:pl-0" : "sm:pr-0"}`}
+          >
+            <p className="font-display text-[2.75rem] leading-none font-normal tracking-tight text-gold-deep italic">{m.when}</p>
+            <h3 className="mt-5 font-display text-[1.375rem] leading-snug font-medium">{m.title}</h3>
+            <p className="mt-2 leading-relaxed text-ink/75">{m.body}</p>
+          </Reveal>
+        ))}
+      </ul>
+    </SectionRail>
   );
 }
